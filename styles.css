@@ -1,0 +1,70 @@
+/* Base Reset & Styling */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 
+   Image Placeholder Styles
+   Creates a visually clear, hatched pattern block with center text indicating 
+   that a real image should be placed here later.
+*/
+.img-placeholder {
+    background-color: #f1f5f9;
+    background-image: repeating-linear-gradient(
+        45deg,
+        #e2e8f0 25%,
+        transparent 25%,
+        transparent 75%,
+        #e2e8f0 75%,
+        #e2e8f0
+    );
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 2px dashed #cbd5e1;
+    overflow: hidden;
+}
+
+/* Insert the label text inside the placeholder using pseudo-element */
+.img-placeholder::after {
+    content: attr(data-label);
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #475569;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    max-width: 90%;
+    z-index: 10;
+}
+
+/* Dark mode / dark section placeholders override */
+.bg-brand-dark .img-placeholder {
+    background-color: #1f2937;
+    background-image: repeating-linear-gradient(
+        45deg,
+        #374151 25%,
+        transparent 25%,
+        transparent 75%,
+        #374151 75%,
+        #374151
+    );
+    border-color: #4b5563;
+}
+.bg-brand-dark .img-placeholder::after {
+    background: rgba(17, 24, 39, 0.9);
+    color: #e5e7eb;
+}
+
+/* GSAP initial states */
+.gsap-fade-up, .gsap-fade-left, .gsap-fade-right {
+    opacity: 0;
+    visibility: hidden;
+}
